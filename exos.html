@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Exos — The Mantle OS build orchestrator for reproducible embedded Linux.">
+  <title>Exos — Mantle OS</title>
+  <link rel="icon" href="art/MantleOs-gitlab-fav.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo-link">
+      <img src="art/MantleOs-icon.png" alt="Mantle OS logo" class="logo">
+    </a>
+    <nav>
+      <a href="about.html">About</a>
+      <a href="exos.html">Exos</a>
+      <a href="download.html">Download</a>
+      <a href="contributing.html">Contributing</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Exos — Mantle OS Builder</h1>
+      <p class="tagline">Declarative, containerized, reproducible builds for embedded Linux.</p>
+
+      <div class="exos-gallery">
+        <img src="art/exos-main-menu.png" alt="Exos main menu interface">
+        <img src="art/exos-arch-menu.png" alt="Exos architecture selection">
+        <img src="art/exos-pid1.png" alt="Exos PID1 manager selection">
+        <img src="art/exos-unix-tools.png" alt="Exos UNIX tools selection">
+      </div>
+    </section>
+
+    <section>
+      <h2>Overview</h2>
+      <p><strong>Exos</strong> is the orchestration layer that powers Mantle OS.  
+      It brings together <em>Yocto</em>, <em>Kconfig</em>, and <em>kas-container</em> under a single declarative workflow — allowing developers to configure, build, and deploy Mantle OS with full reproducibility.</p>
+
+      <p>Each branch of Mantle OS corresponds to an upstream <em>Yocto LTS</em> release and is paired with its own <strong>Docker build container</strong>, hosted on the Mantle GitLab Registry.  
+      These containers are used both by <em>local builds</em> and <em>CI/CD runners</em> for nightly releases.</p>
+    </section>
+
+    <section>
+      <h2>Philosophy</h2>
+      <p>In Mantle OS’s geological model, <strong>Exos</strong> is the <em>Exosphere</em> — where Earth fades into space.  
+      It’s the layer that connects local development to continuous integration, transforming static layers into a self-sustaining ecosystem.</p>
+
+      <p>The goal is simple: make embedded Linux builds deterministic, portable, and accessible — without hidden tooling or vendor lock-in.</p>
+    </section>
+
+    <section>
+      <h2>Structure</h2>
+      <ul>
+        <li><strong>arch/</strong> — Supported CPU architectures and boards (x86, ARM, ARM64, MIPS, PowerPC).</li>
+        <li><strong>distro/</strong> — Distro-level configuration for init systems, OTA, base utilities, and DEs.</li>
+        <li><strong>docker/</strong> — Source for the official Mantle OS Docker containers. Each is tagged and shipped to the <code>git.mantle-os.com</code> registry for use with CI/CD and kas-container.</li>
+        <li><strong>gitlab/</strong> — CI/CD configuration and menu logic for deploying builds, SDKs, and runners using hosted containers.</li>
+        <li><strong>layers/</strong> — Layer manifests for SoC BSPs and software stacks (Qt, KDE, GNOME, IoT, security, virtualization).</li>
+        <li><strong>Kconfig</strong> — The ncurses-based configuration interface (like Linux <code>menuconfig</code>).</li>
+        <li><strong>exos.yml</strong> — The master manifest compiled from all selected YAML fragments.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Menu System</h2>
+      <p>Exos uses a <strong>menuconfig-style</strong> interface built from Kconfig. It allows you to interactively select system options:</p>
+      <ul>
+        <li>Architecture (x86_64, ARMv7, ARM64, etc.)</li>
+        <li>Board or SoC vendor</li>
+        <li>Init system (systemd / sysvinit)</li>
+        <li>Base utilities (coreutils / busybox / toybox)</li>
+        <li>OTA method (SWUpdate / OSTree / none)</li>
+        <li>Desktop environment (KDE6, GNOME, LXQt, XFCE, or none)</li>
+        <li>Build options (cache, sstate, SDK targets, etc.)</li>
+      </ul>
+      <p>When saved, the configuration is compiled into <code>exos.yml</code> and executed through <code>kas-container</code>.</p>
+    </section>
+
+    <section>
+      <h2>Docker & CI/CD</h2>
+      <p>Every Mantle OS branch ships its own container image to the <strong>GitLab Container Registry</strong>.  
+      These images are used by CI/CD runners and can also be exported for local builds.</p>
+
+      <ul>
+        <li>Build containers are versioned per upstream Yocto LTS (e.g. <code>scarthgap:latest</code>).</li>
+        <li>Nightly CI builds run automatically from these containers.</li>
+        <li>Local builds use the same containers via <code>kas-container</code> for perfect reproducibility.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Local Setup</h2>
+      <pre><code># Prepare shared build cache
+sudo mkdir -p /srv/mantle
+sudo chown -R $USER:$USER /srv/mantle
+
+# Install Docker and set permissions
+sudo apt install docker.io
+sudo setfacl --modify user:$USER:rw /var/run/docker.sock
+
+# Authenticate with Mantle OS registry (requires 2FA + PAT)
+docker login git.mantle-os.com:5050
+
+# Select your container image (example for Scarthgap)
+export KAS_CONTAINER_IMAGE="git.mantle-os.com:5050/exos/scarthgap:latest"
+
+# Launch the menu interface
+kas-container --ssh-dir ~/.ssh --runtime-args "-v /srv/mantle:/srv/mantle" menu
+</code></pre>
+    </section>
+
+    <section>
+      <h2>Build Examples</h2>
+      <pre><code># Build the default (x86_64) image
+kas-container --ssh-dir ~/.ssh --runtime-args "-v /srv/mantle:/srv/mantle" build
+
+# Enter a build shell
+kas-container --ssh-dir ~/.ssh --runtime-args "-v /srv/mantle:/srv/mantle" shell
+</code></pre>
+      <p>CI/CD runners perform the same operations automatically for nightly builds,  
+      guaranteeing that every Mantle OS artifact is built from a verified container environment.</p>
+    </section>
+
+    <section>
+      <h2>Key Principles</h2>
+      <ul>
+        <li><strong>Reproducible</strong> — same input, same output.</li>
+        <li><strong>Deterministic</strong> — each branch builds from its paired container.</li>
+        <li><strong>Portable</strong> — build anywhere via Docker or CI runner.</li>
+        <li><strong>Transparent</strong> — no hidden tooling or vendor scripts.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Summary</h2>
+      <blockquote>
+        <p><strong>Exos</strong> is the outermost layer of Mantle OS —  
+        where reproducibility meets orchestration.  
+        It lets you configure, build, and deploy embedded Linux systems with the same precision,  
+        whether you’re on a laptop, a data center runner, or a factory floor.</p>
+      </blockquote>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Mantle OS — A layered Linux distribution</p>
+    <p><a href="https://git.mantle-os.com">View on GitLab</a> | <a href="contributing.html">Contribute</a></p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="About Mantle OS — A reproducible embedded Linux distribution built from the Earth.">
+  <title>About — Mantle OS</title>
+  <link rel="icon" href="art/MantleOs-gitlab-fav.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo-link">
+      <img src="art/MantleOs-icon.png" alt="Mantle OS logo" class="logo">
+    </a>
+    <nav>
+      <a href="about.html">About</a>
+      <a href="exos.html">Exos</a>
+      <a href="download.html">Download</a>
+      <a href="contributing.html">Contributing</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h1>About Mantle OS</h1>
+      <p><strong>Mantle OS</strong> is a reproducible embedded Linux distribution built on <em>Yocto LTS</em>.  
+      Its identity is inspired by the geology of our planet — the layered structure of the Earth mirrors the architecture of the operating system itself.</p>
+
+      <p>At its core, Mantle OS is not a commercial product. It’s a personal and community-driven effort to build something solid, maintainable, and free — as in freedom.  
+      It’s designed to outlast trends, deliver reproducibility, and provide embedded developers with a complete foundation they can trust.</p>
+    </section>
+
+    <section>
+      <h2>Layered Like the Earth</h2>
+
+      <h3>🌋 Vendor Stack (Inner Earth)</h3>
+      <ul>
+        <li><strong>Inner Core</strong> — <code>openembedded-core.yml</code> + <code>poky.yml</code>. The fundamental heat source.</li>
+        <li><strong>Outer Core</strong> — BSP layers such as <code>meta-freescale</code>, <code>meta-ti</code>, <code>meta-arm</code>, <code>meta-intel</code>, etc. They supply the molten energy of hardware support.</li>
+        <li><strong>Mantle</strong> — Vendor forks (<code>imx</code>, <code>nuvoton</code>, <code>rz</code>, etc.) that move and drive change upward.</li>
+        <li><strong>Crust</strong> — Distro-BSP glue (<code>meta-YOUR-CUSTOM-LAYER.yml</code>). The thin, essential interface between silicon and everything above.</li>
+      </ul>
+
+      <h3>☁️ Software Stack (Atmosphere)</h3>
+      <ul>
+        <li><strong>Troposphere</strong> — <code>meta-mantle-distro</code>. The base distribution layer.</li>
+        <li><strong>Stratosphere</strong> — Frameworks: <code>meta-kde5/6</code>, <code>meta-qt5/6</code>, <code>meta-office</code>, <code>meta-neural-network</code>. Stable, high altitude. Planes fly here.</li>
+        <li><strong>Mesosphere</strong> — Extras: <code>meta-browser</code>, <code>meta-java</code>, <code>meta-mono</code>, <code>meta-noto</code>, <code>meta-clang</code>. Experimental or less stable — where meteors burn up.</li>
+        <li><strong>Thermosphere</strong> — Cloud + networking + security: <code>meta-iot-cloud</code>, <code>meta-aws</code>, <code>meta-security</code>, <code>meta-swupdate</code>, <code>meta-virtualization</code>.</li>
+        <li><strong>Exosphere</strong> — Edge orchestration: <code>kas</code> configs, autobuilders, release machinery. Where Earth fades into space — Mantle becomes an ecosystem.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Philosophy</h2>
+      <p>Mantle OS was founded on the principle of <strong>freedom over profit</strong>.  
+      It’s a gift to the embedded community — a stable base for those who value transparency, reproducibility, and control over their tools.</p>
+
+      <p>Rather than chasing revenue, Mantle OS seeks to elevate the quality of embedded Linux systems by doing the hard, unglamorous work: stabilizing layers, fixing broken frameworks, and bringing modern capabilities to Yocto-based systems.</p>
+
+      <p>In an era where most projects grow heavier and more dependent on web infrastructure, Mantle OS embraces simplicity, determinism, and the ability to build everything from source — on your own terms.</p>
+    </section>
+
+    <section>
+      <h2>Scale and Capability</h2>
+      <ul>
+        <li>Over <strong>47,000+ packages</strong> across multiple architectures.</li>
+        <li>Support for ARMv4–v9, x86_64, and RISC-V.</li>
+        <li>Boot times under <strong>2 seconds</strong> on embedded hardware.</li>
+        <li>OTA-ready with <strong>SWUpdate</strong>, <strong>OSTree</strong>, and custom initramfs installers.</li>
+        <li>Customizable Exos build orchestration with full containerized reproducibility.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Code Names & Releases</h2>
+      <p>Each Mantle OS release follows a geological naming theme, tracing the evolution of Earth’s mantle and crust — a metaphor for growth and transformation in software.</p>
+
+      <h3>Early Development (0.x)</h3>
+      <ul>
+        <li><strong>Hadean</strong> — Mantle OS 0.0.1. The first public image based on Scarthgap. The fiery beginning — the molten age.</li>
+        <li><strong>Magma Ocean</strong> — The global sea of molten rock before the first stable crust formed.</li>
+        <li><strong>Primordial</strong> — The earliest mantle reservoirs. “From the beginning.”</li>
+        <li><strong>Archean</strong> — When the first stable crust formed, still mantle-heavy.</li>
+        <li><strong>Komatiite</strong> — Ultramafic lava, rare and ancient, from Earth’s hottest mantle times.</li>
+      </ul>
+
+      <h3>Version 1.X Series (Geologic)</h3>
+      <ul>
+        <li><strong>Basalt</strong> — Solidified foundation.</li>
+        <li><strong>Obsidian</strong> — Bleeding-edge, glassy black innovation branch (mainline).</li>
+        <li><strong>Peridotite</strong> — Deep mantle strength.</li>
+        <li><strong>Gabbro</strong> — Coarse, layered stability.</li>
+        <li><strong>Aurora</strong> — A shimmering, high-atmosphere evolution.</li>
+        <li><strong>Noctilucent</strong> — Rare, high-altitude brilliance.</li>
+        <li><strong>Cirrus</strong> — Light, fast, elegant.</li>
+        <li><strong>Thermalis</strong> — The balance between heat and harmony.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Community & Future</h2>
+      <p>Mantle OS grows quietly and steadily. It’s not built overnight, and it’s not built for flash.  
+      Contributions may take years, but they come — because quality, transparency, and engineering integrity stand the test of time.</p>
+
+      <p>If you believe in embedded freedom, reproducibility, and building things that last, Mantle OS welcomes you.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Mantle OS — A layered Linux distribution</p>
+    <p><a href="https://git.mantle-os.com">View on GitLab</a> | <a href="contributing.html">Contribute</a></p>
+  </footer>
+</body>
+</html>

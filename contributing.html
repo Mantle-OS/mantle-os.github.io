@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contributing to Mantle OS — Help shape the layers.">
+  <title>Contributing — Mantle OS</title>
+  <link rel="icon" href="art/MantleOs-gitlab-fav.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .intro {
+      text-align: center;
+      margin-bottom: 2rem;
+      color: #ddd;
+    }
+
+    .section {
+      margin-bottom: 2.5rem;
+    }
+
+    .section h2 {
+      color: #ff6f1a;
+      margin-bottom: 0.5rem;
+    }
+
+    .gitlab-link {
+      display: inline-block;
+      margin: 1rem 0;
+      padding: 0.8rem 1.4rem;
+      background: #00b8c6;
+      color: #0c0c0c;
+      font-weight: bold;
+      text-decoration: none;
+      border-radius: 3px;
+      transition: background 0.2s;
+    }
+
+    .gitlab-link:hover {
+      background: #14cce0;
+    }
+
+    .contrib-steps {
+      list-style: decimal;
+      padding-left: 2rem;
+    }
+
+    .contrib-steps li {
+      margin-bottom: 0.8rem;
+      color: #ccc;
+    }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 3rem;
+      color: #aaa;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo-link">
+      <img src="art/MantleOs-icon.png" alt="Mantle OS logo" class="logo">
+    </a>
+    <nav>
+      <a href="about.html">About</a>
+      <a href="exos.html">Exos</a>
+      <a href="download.html">Download</a>
+      <a href="contributing.html">Contributing</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h1>Contributing to Mantle OS</h1>
+      <p><em>Help shape the crust — or dive into the molten core.</em></p>
+    </section>
+
+    <section class="section">
+      <h2>Where We Are</h2>
+      <p>
+        Mantle OS is still deep in its <strong>Hadean</strong> phase — molten, chaotic, and forming new layers daily.  
+        Right now, we’re stabilizing our foundations: reproducible builds, Exos tooling, and vendor BSP integration.
+      </p>
+      <p>
+        Contributions are absolutely welcome, but patience and curiosity go a long way here.  
+        Things are still fluid, and sometimes they’ll melt and reform overnight.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2>How to Get Involved</h2>
+      <ol class="contrib-steps">
+        <li>Visit our <a href="https://git.mantle-os.com/" target="_blank">GitLab</a> and explore the projects under <code>mantle-os/</code>.</li>
+        <li>Check the <code>README.md</code> and <code>CONTRIBUTING.md</code> files (where available) for repository-specific guidance.</li>
+        <li>For <strong>Exos</strong>, see <code>exos/</code> — it’s the orchestration layer for all builds and CI/CD work.</li>
+        <li>Open issues or merge requests for small, clear changes first — documentation, fixes, or build recipes.</li>
+        <li>Stay close to the <strong>Yocto LTS</strong> cycle — each Mantle branch maps directly to an upstream LTS.</li>
+      </ol>
+
+      <p>
+        We welcome contributions in all forms — code, testing, documentation, and even geological puns.
+      </p>
+
+      <div style="text-align:center;">
+        <a href="https://git.mantle-os.com/" class="gitlab-link">Visit Mantle OS on GitLab</a>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Development Principles</h2>
+      <ul>
+        <li><strong>Transparency</strong> — All work happens in the open, through GitLab.</li>
+        <li><strong>Reproducibility</strong> — Every build can be recreated exactly using Exos containers.</li>
+        <li><strong>Layered Architecture</strong> — Code and infrastructure mirror Earth’s own design: core, mantle, crust, exosphere.</li>
+        <li><strong>Freedom</strong> — Built on “free as in freedom,” not “free as in beer.”</li>
+        <li><strong>Patience</strong> — Good geology takes time. So does good engineering.</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>Need Help?</h2>
+      <p>
+        You can reach out through GitLab issues or discussions.  
+        We’re a small but growing community of embedded Linux engineers, systems tinkerers, and people who just like watching code solidify.
+      </p>
+    </section>
+
+    <p class="footer-note">
+      Mantle OS is open-source and community-driven.<br>
+      If you’re here early, you’re part of the first crust forming around something new.
+    </p>
+
+    <div class="return-links" style="text-align:center;">
+      <a href="index.html">← Return Home</a> |
+      <a href="https://git.mantle-os.com/">Visit GitLab →</a>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 Mantle OS — A layered Linux distribution</p>
+    <p><a href="https://git.mantle-os.com/">View on GitLab</a> | <a href="contributing.html">Contribute</a></p>
+  </footer>
+</body>
+</html>
